@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Promociones de conciertos K-pop, tus idols favoritos en un solo lugar">
+    <meta name="keywords" content="kpop, conciertos, enhypen, blackpink, korean music">
+    <title>K-Pop Universe | Promociones</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header principal -->
+    <header class="main-header">
+        <h1 class="main-title">K-Pop Universe</h1>
+        <p class="subtitle">✨ Descubre el próximo concierto de tus idols favoritos ✨</p>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container">
+        
+        <!-- Sección Countdown -->
+        <section class="countdown-section" aria-label="Cuenta regresiva para el próximo concierto">
+            <h2 class="typing-text">Próximo Concierto: World Tour 2024</h2>
+            
+            <div class="countdown" id="countdown">
+                <div class="time-box">
+                    <span id="days" class="time-value">00</span>
+                    <label class="time-label">Días</label>
+                </div>
+                <div class="time-box">
+                    <span id="hours" class="time-value">00</span>
+                    <label class="time-label">Horas</label>
+                </div>
+                <div class="time-box">
+                    <span id="minutes" class="time-value">00</span>
+                    <label class="time-label">Minutos</label>
+                </div>
+                <div class="time-box">
+                    <span id="seconds" class="time-value">00</span>
+                    <label class="time-label">Segundos</label>
+                </div>
+            </div>
+
+            <a href="#" class="cta-button" role="button">Comprar Entradas</a>
+        </section>
+
+        <!-- Grid de artistas -->
+        <section class="artists-section" aria-label="Artistas destacados">
+            <div class="grid">
+                
+                <!-- ENHYPEN -->
+                <article class="card" data-artist="ENHYPEN">
+                    <div class="card-image">
+                        <img src="images/enhypen.jpg" 
+                            alt="ENHYPEN - Grupo de K-pop masculino con concepto vampiro en concierto" 
+                            class="card-img"
+                            loading="lazy">
+                        <div class="card-overlay">
+                            <span class="card-emoji">🧛</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">ENHYPEN</h3>
+                        <p class="card-description">Los príncipes vampiros del K-pop. 7 miembros que conquistan con su concepto único y performances intensos.</p>
+                        <div class="card-tags">
+                            <span class="tag">World Tour</span>
+                            <span class="tag">Dark Blood</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BLACKPINK -->
+                <article class="card" data-artist="BLACKPINK">
+                    <div class="card-image">
+                        <img src="images/blackpink.jpg" 
+                            alt="BLACKPINK - Girl group en performance poderoso con luces rosadas" 
+                            class="card-img"
+                            loading="lazy">
+                        <div class="card-overlay">
+                            <span class="card-emoji">💗</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">BLACKPINK</h3>
+                        <p class="card-description">Las reinas del K-pop femenino con su poderoso concepto y estilo único.</p>
+                        <div class="card-tags">
+                            <span class="tag">Comeback</span>
+                            <span class="tag">Coachella</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- STRAY KIDS -->
+                <article class="card" data-artist="Stray Kids">
+                    <div class="card-image">
+                        <img src="images/stray-kids.jpg" 
+                            alt="Stray Kids - Concierto energético con producción propia y luces azules" 
+                            class="card-img"
+                            loading="lazy">
+                        <div class="card-overlay">
+                            <span class="card-emoji">⚡</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Stray Kids</h3>
+                        <p class="card-description">Producido por los propios miembros, su música rompe todas las barreras.</p>
+                        <div class="card-tags">
+                            <span class="tag">5-STAR</span>
+                            <span class="tag">Tour Europa</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TWICE -->
+                <article class="card" data-artist="TWICE">
+                    <div class="card-image">
+                        <img src="images/twice.jpg" 
+                            alt="TWICE - Nueve miembros en performance colorido y alegre" 
+                            class="card-img"
+                            loading="lazy">
+                        <div class="card-overlay">
+                            <span class="card-emoji">🍭</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">TWICE</h3>
+                        <p class="card-description">Nueve talentosas artistas que iluminan el escenario con su energía.</p>
+                        <div class="card-tags">
+                            <span class="tag">Ready To Be</span>
+                            <span class="tag">Estadio</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NEWJEANS -->
+                <article class="card" data-artist="NewJeans">
+                    <div class="card-image">
+                        <img src="images/newjeans.jpg" 
+                            alt="NewJeans - Grupo rookie con estética retro Y2K y vibes frescas" 
+                            class="card-img"
+                            loading="lazy">
+                        <div class="card-overlay">
+                            <span class="card-emoji">🐰</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">NewJeans</h3>
+                        <p class="card-description">El fenómeno rookie que está definiendo la nueva generación del K-pop.</p>
+                        <div class="card-tags">
+                            <span class="tag">Rookie</span>
+                            <span class="tag">Viral</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SEVENTEEN -->
+                <article class="card" data-artist="SEVENTEEN">
+                    <div class="card-image">
+                        <img src="images/seventeen.jpg" 
+                            alt="SEVENTEEN - 13 miembros en sincronización perfecta en estadio" 
+                            class="card-img"
+                            loading="lazy">
+                        <div class="card-overlay">
+                            <span class="card-emoji">💎</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">SEVENTEEN</h3>
+                        <p class="card-description">13 miembros, 3 unidades, 1 equipo. La síntesis perfecta del performance.</p>
+                        <div class="card-tags">
+                            <span class="tag">Carat Land</span>
+                            <span class="tag">Self-producing</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p class="footer-text">&copy; 2026 K-Pop Universe. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
