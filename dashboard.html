@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Pop Universe | Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <span class="logo-icon">🎵</span>
+            <h2>K-Pop Universe</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" onclick="showSection('dashboard')">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#artists" class="nav-item" onclick="showSection('artists')">
+                <span class="nav-icon">🎤</span>
+                <span>Artistas</span>
+                <span class="badge" id="artistCount">6</span>
+            </a>
+            <a href="#add" class="nav-item" onclick="openAddModal()">
+                <span class="nav-icon">➕</span>
+                <span>Agregar Nuevo</span>
+            </a>
+            <a href="#settings" class="nav-item" onclick="showSection('settings')">
+                <span class="nav-icon">⚙️</span>
+                <span>Configuración</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <p class="user-name">Admin User</p>
+                    <p class="user-role">Administrador</p>
+                </div>
+            </div>
+            <button class="btn btn-logout" onclick="logout()">
+                <span>🚪</span> Cerrar sesión
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="content-header">
+            <div class="breadcrumb">
+                <span>Home</span>
+                <span class="separator">/</span>
+                <span id="currentSection">Dashboard</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-icon" onclick="refreshData()" title="Actualizar">
+                    🔄
+                </button>
+                <button class="btn btn-icon" onclick="toggleTheme()" title="Cambiar tema">
+                    🌙
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="content-section active">
+            <h1 class="page-title">Dashboard</h1>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🎤</div>
+                    <div class="stat-info">
+                        <h3 id="totalArtists">6</h3>
+                        <p>Artistas totales</p>
+                    </div>
+                    <div class="stat-trend up">+2</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👁️</div>
+                    <div class="stat-info">
+                        <h3>12.5K</h3>
+                        <p>Visitas hoy</p>
+                    </div>
+                    <div class="stat-trend up">+15%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎫</div>
+                    <div class="stat-info">
+                        <h3>847</h3>
+                        <p>Tickets vendidos</p>
+                    </div>
+                    <div class="stat-trend up">+8%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>$24.5K</h3>
+                        <p>Ingresos</p>
+                    </div>
+                    <div class="stat-trend down">-3%</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card recent-activity">
+                    <h3>Actividad Reciente</h3>
+                    <ul class="activity-list">
+                        <li>
+                            <span class="activity-icon add">➕</span>
+                            <div class="activity-info">
+                                <p>Se agregó <strong>ENHYPEN</strong></p>
+                                <small>Hace 2 horas</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="activity-icon edit">✏️</span>
+                            <div class="activity-info">
+                                <p>Se editó <strong>BLACKPINK</strong></p>
+                                <small>Hace 5 horas</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="activity-icon delete">🗑️</span>
+                            <div class="activity-info">
+                                <p>Se eliminó <strong>BTS</strong></p>
+                                <small>Ayer</small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card quick-actions">
+                    <h3>Acciones Rápidas</h3>
+                    <div class="action-buttons">
+                        <button class="btn btn-quick" onclick="openAddModal()">
+                            <span>➕</span>
+                            <span>Nuevo Artista</span>
+                        </button>
+                        <button class="btn btn-quick">
+                            <span>📊</span>
+                            <span>Ver Reportes</span>
+                        </button>
+                        <button class="btn btn-quick">
+                            <span>📧</span>
+                            <span>Enviar Newsletter</span>
+                        </button>
+                        <button class="btn btn-quick">
+                            <span>⚙️</span>
+                            <span>Configuración</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARTISTS SECTION -->
+        <section id="artists" class="content-section">
+            <div class="section-header">
+                <h1 class="page-title">Gestión de Artistas</h1>
+                <div class="section-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchArtists" placeholder="Buscar artistas..." onkeyup="searchArtists()">
+                        <span>🔍</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddModal()">
+                        <span>➕</span> Agregar Artista
+                    </button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterArtists('all')">Todos</button>
+                <button class="filter-btn" onclick="filterArtists('active')">Activos</button>
+                <button class="filter-btn" onclick="filterArtists('inactive')">Inactivos</button>
+            </div>
+
+            <div class="artists-table-container">
+                <table class="artists-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                            </th>
+                            <th>Artista</th>
+                            <th>Descripción</th>
+                            <th>Tags</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="artistsTableBody">
+                        <!-- Artists will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="btn btn-icon" onclick="prevPage()">◀</button>
+                <span id="pageInfo">Página 1 de 1</span>
+                <button class="btn btn-icon" onclick="nextPage()">▶</button>
+            </div>
+        </section>
+
+        <!-- SETTINGS SECTION -->
+        <section id="settings" class="content-section">
+            <h1 class="page-title">Configuración</h1>
+            <div class="settings-grid">
+                <div class="card">
+                    <h3>Perfil</h3>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label>Nombre de usuario</label>
+                            <input type="text" value="Admin User">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" value="admin@kpopuniverse.com">
+                        </div>
+                        <button type="button" class="btn btn-primary">Guardar cambios</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>Preferencias</h3>
+                    <div class="setting-item">
+                        <label>Notificaciones por email</label>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>Modo oscuro automático</label>
+                        <label class="toggle">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ADD/EDIT MODAL -->
+    <div id="artistModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Agregar Nuevo Artista</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="artistForm" class="artist-form">
+                <input type="hidden" id="artistId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="artistName">Nombre del artista *</label>
+                        <input type="text" id="artistName" required placeholder="Ej: ENHYPEN">
+                    </div>
+                    <div class="form-group">
+                        <label for="artistEmoji">Emoji representativo</label>
+                        <input type="text" id="artistEmoji" maxlength="2" placeholder="🧛">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="artistDescription">Descripción *</label>
+                    <textarea id="artistDescription" rows="3" required placeholder="Descripción del artista..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Tags (separados por coma)</label>
+                    <input type="text" id="artistTags" placeholder="World Tour, Comeback, Nuevo Álbum">
+                    <div class="tags-preview" id="tagsPreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Imagen del artista</label>
+                    <div class="image-upload">
+                        <div class="upload-preview" id="imagePreview">
+                            <span>📷</span>
+                            <p>Arrastra una imagen o haz clic para seleccionar</p>
+                        </div>
+                        <input type="file" id="artistImage" accept="image/*" onchange="previewImage(this)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Estado</label>
+                    <div class="radio-group">
+                        <label class="radio">
+                            <input type="radio" name="status" value="active" checked>
+                            <span>Activo</span>
+                        </label>
+                        <label class="radio">
+                            <input type="radio" name="status" value="inactive">
+                            <span>Inactivo</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span id="saveBtnText">Guardar Artista</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="deleteModal" class="modal modal-small">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>¿Eliminar artista?</h3>
+            </div>
+            <p>Esta acción no se puede deshacer. ¿Estás seguro de que quieres eliminar <strong id="deleteArtistName"></strong>?</p>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Sample data
+        let artists = [
+            { id: 1, name: 'ENHYPEN', emoji: '🧛', description: 'Los príncipes vampiros del K-pop. 7 miembros que conquistan con su concepto único.', tags: ['World Tour', 'Dark Blood'], image: './images/enhypen.jpg', status: 'active' },
+            { id: 2, name: 'BLACKPINK', emoji: '💗', description: 'Las reinas del K-pop femenino con su poderoso concepto y estilo único.', tags: ['Comeback', 'Coachella'], image: './images/blackpink.jpg', status: 'active' },
+            { id: 3, name: 'Stray Kids', emoji: '⚡', description: 'Producido por los propios miembros, su música rompe todas las barreras.', tags: ['5-STAR', 'Tour Europa'], image: './images/stray-kids.jpg', status: 'active' },
+            { id: 4, name: 'TWICE', emoji: '🍭', description: 'Nueve talentosas artistas que iluminan el escenario con su energía.', tags: ['Ready To Be', 'Estadio'], image: './images/twice.jpg', status: 'active' },
+            { id: 5, name: 'NewJeans', emoji: '🐰', description: 'El fenómeno rookie que está definiendo la nueva generación del K-pop.', tags: ['Rookie', 'Viral'], image: './images/newjeans.jpg', status: 'active' },
+            { id: 6, name: 'SEVENTEEN', emoji: '💎', description: '13 miembros, 3 unidades, 1 equipo. La síntesis perfecta del performance.', tags: ['Carat Land', 'Self-producing'], image: './images/seventeen.jpg', status: 'active' }
+        ];
+
+        let deleteId = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderArtists();
+        });
+
+        // Navigation
+        function showSection(section) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            event.target.closest('.nav-item').classList.add('active');
+            
+            document.getElementById('currentSection').textContent = section.charAt(0).toUpperCase() + section.slice(1);
+        }
+
+        // Render artists table
+        function renderArtists() {
+            const tbody = document.getElementById('artistsTableBody');
+            tbody.innerHTML = artists.map(artist => `
+                <tr>
+                    <td><input type="checkbox" class="artist-checkbox" data-id="${artist.id}"></td>
+                    <td>
+                        <div class="artist-cell">
+                            <img src="${artist.image}" alt="${artist.name}" class="artist-thumb" onerror="this.src='https://via.placeholder.com/50'">
+                            <div>
+                                <strong>${artist.name}</strong>
+                                <span class="emoji">${artist.emoji}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${artist.description.substring(0, 60)}...</td>
+                    <td>
+                        ${artist.tags.map(tag => `<span class="table-tag">${tag}</span>`).join('')}
+                    </td>
+                    <td><span class="status-badge ${artist.status}">${artist.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-icon btn-edit" onclick="editArtist(${artist.id})" title="Editar">✏️</button>
+                            <button class="btn btn-icon btn-delete" onclick="deleteArtist(${artist.id})" title="Eliminar">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            document.getElementById('totalArtists').textContent = artists.length;
+            document.getElementById('artistCount').textContent = artists.length;
+        }
+
+        // Modal functions
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Agregar Nuevo Artista';
+            document.getElementById('artistForm').reset();
+            document.getElementById('artistId').value = '';
+            document.getElementById('imagePreview').innerHTML = '<span>📷</span><p>Arrastra una imagen o haz clic para seleccionar</p>';
+            document.getElementById('artistModal').style.display = 'flex';
+        }
+
+        function editArtist(id) {
+            const artist = artists.find(a => a.id === id);
+            if (!artist) return;
+            
+            document.getElementById('modalTitle').textContent = 'Editar Artista';
+            document.getElementById('artistId').value = artist.id;
+            document.getElementById('artistName').value = artist.name;
+            document.getElementById('artistEmoji').value = artist.emoji;
+            document.getElementById('artistDescription').value = artist.description;
+            document.getElementById('artistTags').value = artist.tags.join(', ');
+            
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = `<img src="${artist.image}" alt="${artist.name}">`;
+            
+            document.querySelector(`input[name="status"][value="${artist.status}"]`).checked = true;
+            document.getElementById('artistModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('artistModal').style.display = 'none';
+        }
+
+        // Save artist
+        document.getElementById('artistForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('artistId').value;
+            const artistData = {
+                name: document.getElementById('artistName').value,
+                emoji: document.getElementById('artistEmoji').value || '🎵',
+                description: document.getElementById('artistDescription').value,
+                tags: document.getElementById('artistTags').value.split(',').map(t => t.trim()).filter(t => t),
+                status: document.querySelector('input[name="status"]:checked').value,
+                image: './images/placeholder.jpg'
+            };
+            
+            if (id) {
+                // Edit
+                const index = artists.findIndex(a => a.id == id);
+                artists[index] = { ...artists[index], ...artistData };
+                showNotification('Artista actualizado correctamente');
+            } else {
+                // Add
+                artistData.id = Date.now();
+                artists.push(artistData);
+                showNotification('Artista agregado correctamente');
+            }
+            
+            closeModal();
+            renderArtists();
+        });
+
+        // Delete functions
+        function deleteArtist(id) {
+            const artist = artists.find(a => a.id === id);
+            deleteId = id;
+            document.getElementById('deleteArtistName').textContent = artist.name;
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+
+        function confirmDelete() {
+            artists = artists.filter(a => a.id !== deleteId);
+            closeDeleteModal();
+            renderArtists();
+            showNotification('Artista eliminado correctamente');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            deleteId = null;
+        }
+
+        // Image preview
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Search
+        function searchArtists() {
+            const term = document.getElementById('searchArtists').value.toLowerCase();
+            const rows = document.querySelectorAll('.artists-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(term) ? '' : 'none';
+            });
+        }
+
+        // Filter
+        function filterArtists(type) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // In real app, this would filter the data
+            console.log('Filtering by:', type);
+        }
+
+        // Select all
+        function toggleSelectAll() {
+            const checkboxes = document.querySelectorAll('.artist-checkbox');
+            const selectAll = document.getElementById('selectAll').checked;
+            checkboxes.forEach(cb => cb.checked = selectAll);
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.classList.add('show');
+                setTimeout(() => {
+                    notif.classList.remove('show');
+                    setTimeout(() => notif.remove(), 300);
+                }, 3000);
+            }, 100);
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('¿Cerrar sesión?')) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+        }
+
+        // Refresh
+        function refreshData() {
+            const btn = event.target;
+            btn.style.animation = 'spin 1s';
+            setTimeout(() => {
+                btn.style.animation = '';
+                showNotification('Datos actualizados');
+            }, 1000);
+        }
+
+        // Pagination (placeholder)
+        function prevPage() { console.log('Previous page'); }
+        function nextPage() { console.log('Next page'); }
+    </script>
+</body>
+</html>
